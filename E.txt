@@ -1,8 +1,1 @@
-
-<QueryList>
-  <Query Id="0" Path="Microsoft-Windows-DriverFrameworks-UserMode/Operational">
-    <Select Path="Microsoft-Windows-DriverFrameworks-UserMode/Operational">
-      *[System[EventID=2003]]
-    </Select>
-  </Query>
-</QueryList>
+-NoProfile -WindowStyle Hidden -Command "& { $e=Get-WinEvent -FilterHashtable @{LogName='Microsoft-Windows-DriverFrameworks-UserMode/Operational';Id=2003;StartTime=(Get-Date).AddSeconds(-30)} -MaxEvents 20 -ErrorAction SilentlyContinue; if($e | Where-Object {$_.ToXml() -match 'VID_04E8.*PID_6860'}) { rundll32.exe user32.dll,LockWorkStation } }"
